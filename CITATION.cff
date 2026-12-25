@@ -7,11 +7,11 @@ authors:
     given-names: Chi-Hsuan
     alias: 0xseanlee
     affiliation: Independent Researcher
-version: 1.0.0-rc.1
+version: 1.0.0
+date-released: "2026-12-25"
+# Apache-2.0 covers the code; the paper and documentation are CC BY 4.0 (see LICENSING.md).
+license: Apache-2.0
 repository-code: "https://github.com/0xseanlee/rubik-4x4-formal-proofs"
-license:
-  - Apache-2.0
-  - CC-BY-4.0
 abstract: >-
   Lean 4 proof that some reachable position of the ordinary six-colour 4×4×4 Rubik's Cube
   cannot be solved in 37 single-slice quarter turns, where a half turn counts as two moves.
@@ -32,11 +32,3 @@ references:
     version: 1.0.0
     year: 2026
     url: "https://github.com/0xseanlee/rubik-4x4-lower-bounds"
-  - type: article
-    title: "Counting lower bounds for God's number of the 4×4×4 Rubik's Cube"
-    authors:
-      - family-names: Stanwood
-        given-names: Ethan
-    year: 2026
-    url: "https://github.com/jamf999/rubik-4x4-gods-number-lower-bounds"
-    commit: b5855938971520ad48583e8715552a8f67d4e88d
