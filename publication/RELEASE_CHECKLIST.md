@@ -48,8 +48,17 @@ Then close the earlier pull requests with a link to yours. Do not delete their b
 
 ## 4. Publish (cannot be undone on Zenodo)
 
-- [ ] GitHub, **Releases**, open the draft `v1.0.0`. Set its target to the commit now on `main`.
-      Attach the files from `dist/`. **Publish release.**
+- [ ] On that same `main`, create the GitHub release as a draft, with the files from `dist/`:
+
+```sh
+gh release create v1.0.0 --draft --target "$(git rev-parse HEAD)" \
+  --title "v1.0.0: G_SSQTM(4×4×4) ≥ 38" \
+  --notes-file publication/RELEASE_NOTES_v1.0.0.md dist/*
+```
+
+      Or in the browser: **Releases**, **Draft a new release**, tag `v1.0.0`, target `main`,
+      paste the notes, attach the files, **Save draft**.
+- [ ] Check the draft, then **Publish release**.
 - [ ] Zenodo: **Publish**.
 - [ ] Add the DOI to `README.md`, `CITATION.cff` and `SPEEDSOLVING_POST.md`, then post.
 
