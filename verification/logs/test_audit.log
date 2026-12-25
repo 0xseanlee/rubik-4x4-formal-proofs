@@ -1,0 +1,6 @@
+$ verification/test_audit.sh
+native_decide: rejected (native_decide)
+axiom: rejected (axiom PhysicalCube.cheat)
+sorry: rejected (axiom in closure: sorryAx)
+implemented_by: rejected (implemented_by PhysicalCube.planted)
+EXIT 0

@@ -1,0 +1,21 @@
+name = "rubik4x4formal"
+version = "1.0.0"
+# A plain `lake build` compiles the library, the final theorem, the self-contained
+# statement and the axiom audit.  Nothing is fetched: there are no dependencies.
+defaultTargets = ["Rubik4x4", "PhysicalCube", "AxiomAudit"]
+
+[[lean_lib]]
+name = "Rubik4x4"
+globs = ["Rubik4x4.*"]
+
+[[lean_lib]]
+name = "PhysicalCube"
+globs = ["PhysicalCube.Statement", "PhysicalCube.Proof"]
+
+[[lean_lib]]
+name = "AxiomAudit"
+
+# `lake exe model_tests`: runs the definitions of the statement at small depth.
+[[lean_exe]]
+name = "model_tests"
+root = "PhysicalCube.ModelTests"

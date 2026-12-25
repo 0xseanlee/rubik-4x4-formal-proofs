@@ -1,0 +1,10 @@
+$ lake exe model_tests
+✔ [6/10] Built PhysicalCube.Statement:c.o (198ms)
+✔ [7/10] Built PhysicalCube.ModelTests (427ms)
+✔ [9/10] Built PhysicalCube.ModelTests:c.o (589ms)
+✔ [10/10] Built model_tests:exe (200ms)
+stickers: [96] ok
+orientations of the solved cube, all solved: [24, 24] ok
+single-slice, half turns cost 1 (Norskog): [1, 36, 999, 27186] ok
+single-slice, quarter turns only: [1, 24, 450, 8328] ok
+EXIT 0

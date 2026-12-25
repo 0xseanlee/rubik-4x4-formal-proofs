@@ -1,0 +1,44 @@
+# Release checklist
+
+Nothing below has been published. Steps marked **owner** need Chi-Hsuan Lee (also known as
+0xseanlee).
+
+## Ready
+
+- [x] Lean sources, byte-identical to the archive received, with hashes
+- [x] Clean offline build, axiom audit, other proof checkers ([report](../verification/REPORT.md))
+- [x] Review of the cube model and an independent statement of the theorem
+- [x] Continuous integration (`.github/workflows/lean.yml`)
+- [x] Paper, LaTeX and PDF, English
+- [x] `CITATION.cff`, `AI_DISCLOSURE.md`, `SHA256SUMS`
+- [x] Zenodo metadata and bundle script, no DOI
+- [x] Dated evidence and announcement draft
+
+## Before the release
+
+- [ ] **owner** Read `PhysicalCube/Statement.lean` and the paper. Confirm that the description of
+      your role and of each AI system in `AI_DISCLOSURE.md` and in the acknowledgements is true.
+- [ ] **owner** Look at https://github.com/jamf999/rubik-4x4-gods-number-lower-bounds and decide how to
+      cite it. See `PRIORITY_EVIDENCE.md`. The paper now says that its contents were not examined.
+- [ ] **owner** Choose a licence. Neither repository has one, so others may not reuse the code, and
+      Zenodo asks for one. Add `LICENSE`, `license:` in `CITATION.cff` and `license` in
+      `zenodo-metadata.json`.
+- [ ] **owner** Merge the pull request, or apply the patch under your own name.
+- [ ] Check that continuous integration passes on `main`.
+
+## Release
+
+- [ ] Set the version to 1.0.0 and add `date-released` in `CITATION.cff`; remove "release
+      candidate" from the paper's date line, rebuild the PDF, and regenerate `SHA256SUMS` with
+      `publication/make_sums.sh`.
+- [ ] **owner** Create a draft on Zenodo and reserve a DOI there. Only then add the DOI to the paper,
+      `CITATION.cff` and `README.md`. The DOI `10.5281/zenodo.25519972` printed in the earlier
+      preprint belongs to that work and must not be reused here. Whether that record was ever
+      published was not checked.
+- [ ] Tag `v1.0.0` and run `publication/make_bundle.sh v1.0.0`. Upload the bundle and the paper.
+- [ ] **owner** Publish the record. This cannot be undone.
+- [ ] **owner** Add the DOI to `SPEEDSOLVING_POST.md` and post it.
+
+## Not part of this release
+
+SSTM ≥ 33, BTM ≥ 30, OBTM ≥ 36, BTM ≥ 31 and all upper bounds.

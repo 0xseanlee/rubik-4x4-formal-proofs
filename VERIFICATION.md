@@ -5,3 +5,11 @@ Before admitting a theorem: obtain complete original Lean sources and hashes; pi
 First candidate: SSQTM >= 38. Subsequent candidates: SSTM >= 33 and BTM >= 30. Upper bounds remain separate candidates until universal coverage is proved.
 
 Do not publish a DOI or claim historical priority without owner review. Preserve original research history.
+
+## Status
+
+| Theorem | Status | Record |
+|---|---|---|
+| SSQTM ≥ 38 | All criteria above met on 25 December 2026. Owner review and external peer review outstanding. | [verification/REPORT.md](verification/REPORT.md) |
+| SSTM ≥ 33 | Candidate. No Lean proof received. | |
+| BTM ≥ 30 | Candidate. No Lean proof received. | |

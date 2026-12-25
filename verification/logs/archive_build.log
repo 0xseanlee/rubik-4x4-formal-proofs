@@ -1,0 +1,344 @@
+Fri Dec 25 02:34:27 UTC 2026
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Lake version 5.0.0-src+6be762c (Lean version 4.37.1)
+4
+Mem:           16087         502        9392          16        6520       15584
+$ lake build
+⚠ [3/17] Built Rubik4x4.CubeModel (9.9s)
+warning: Rubik4x4/CubeModel.lean:204:32: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [5/17] Built Rubik4x4.StabilizerData (869ms)
+✔ [7/17] Built Rubik4x4.Metrics (57s)
+✔ [9/17] Built Rubik4x4.FiberCard (22s)
+⚠ [11/17] Built Rubik4x4.LowerBound (38s)
+warning: Rubik4x4/LowerBound.lean:70:19: This simp argument is unused:
+  heq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:159:68: This simp argument is unused:
+  hjb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hj_gt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:167:90: This simp argument is unused:
+  hjb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [show ¬j.val < b.val by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:176:36: This simp argument is unused:
+  show ¬j = i by intro h; subst h; omega
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hia]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:191:61: This simp argument is unused:
+  hia
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hne_ab]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:197:61: This simp argument is unused:
+  hia
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hne_ab]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:204:63: This simp argument is unused:
+  hia
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:204:68: This simp argument is unused:
+  hib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hia]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:205:63: This simp argument is unused:
+  hia
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [show ¬a.val < i.val by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:213:65: This simp argument is unused:
+  hia
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:213:70: This simp argument is unused:
+  hib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hia]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:214:65: This simp argument is unused:
+  hia
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi_gta, hi_ltb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:219:65: This simp argument is unused:
+  hia
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:219:70: This simp argument is unused:
+  hib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hia]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:220:65: This simp argument is unused:
+  hia
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi_ltb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:296:20: This simp argument is unused:
+  h2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:298:18: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [13/17] Built Rubik4x4.PackedNat (2.4s)
+warning: Rubik4x4/PackedNat.lean:682:43: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rubik4x4/PackedNat.lean:682:55: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+ℹ [15/17] Built Rubik4x4 (139ms)
+info: Rubik4x4.lean:8:0: 'Rubik4x4.lower_bound_anchored' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rubik4x4.lean:9:0: 'Rubik4x4.lower_bound_anchored_ssqtm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rubik4x4.lean:10:0: 'Rubik4x4.exists_rank_dpTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rubik4x4.lean:11:0: 'Rubik4x4.exists_rank_dpEvenTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (17 jobs).
+	Command being timed: "lake build"
+	User time (seconds): 151.15
+	System time (seconds): 6.27
+	Percent of CPU this job got: 119%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:11.79
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7244172
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 268675
+	Voluntary context switches: 78881
+	Involuntary context switches: 18031
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 34856
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+EXIT 0
+$ lake build Rubik4x4.KernelSSQTM38
+⚠ [3/26] Replayed Rubik4x4.CubeModel
+warning: Rubik4x4/CubeModel.lean:204:32: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [11/26] Replayed Rubik4x4.LowerBound
+warning: Rubik4x4/LowerBound.lean:70:19: This simp argument is unused:
+  heq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:159:68: This simp argument is unused:
+  hjb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hj_gt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:167:90: This simp argument is unused:
+  hjb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [show ¬j.val < b.val by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:176:36: This simp argument is unused:
+  show ¬j = i by intro h; subst h; omega
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hia]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:191:61: This simp argument is unused:
+  hia
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hne_ab]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:197:61: This simp argument is unused:
+  hia
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hne_ab]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:204:63: This simp argument is unused:
+  hia
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:204:68: This simp argument is unused:
+  hib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hia]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:205:63: This simp argument is unused:
+  hia
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [show ¬a.val < i.val by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:213:65: This simp argument is unused:
+  hia
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:213:70: This simp argument is unused:
+  hib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hia]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:214:65: This simp argument is unused:
+  hia
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi_gta, hi_ltb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:219:65: This simp argument is unused:
+  hia
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:219:70: This simp argument is unused:
+  hib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hia]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:220:65: This simp argument is unused:
+  hia
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi_ltb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:296:20: This simp argument is unused:
+  h2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:298:18: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [13/26] Replayed Rubik4x4.PackedNat
+warning: Rubik4x4/PackedNat.lean:682:43: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rubik4x4/PackedNat.lean:682:55: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [15/26] Built Rubik4x4.CornerQuotient (1.3s)
+✔ [17/26] Built Rubik4x4.Q5103Core (9.0s)
+✔ [19/26] Built Rubik4x4.Q5103Ops0 (25s)
+✔ [21/26] Built Rubik4x4.Q5103Ops2 (26s)
+✔ [23/26] Built Rubik4x4.Q5103Ops1 (26s)
+✔ [25/26] Built Rubik4x4.KernelSSQTM38 (9.8s)
+Build completed successfully (26 jobs).
+	Command being timed: "lake build Rubik4x4.KernelSSQTM38"
+	User time (seconds): 112.73
+	System time (seconds): 4.46
+	Percent of CPU this job got: 243%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:48.14
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4768836
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 1220383
+	Voluntary context switches: 46088
+	Involuntary context switches: 20981
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 20800
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+EXIT 0
+Fri Dec 25 02:37:27 UTC 2026
