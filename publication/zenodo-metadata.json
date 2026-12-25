@@ -5,14 +5,16 @@
     "publication_type": "preprint",
     "version": "1.0.0",
     "language": "eng",
+    "license": "cc-by-4.0",
     "creators": [
       { "name": "Lee, Chi-Hsuan", "affiliation": "Independent Researcher" }
     ],
-    "description": "<p>By Chi-Hsuan Lee (also known as 0xseanlee).</p><p>We prove in Lean 4 that some position of the ordinary six-colour 4×4×4 Rubik's Cube cannot be solved in 37 quarter turns of single layers, where any of the four layers on each axis may turn and a half turn counts as two. The record contains the paper, the complete Lean sources, the self-contained statement, the axiom audit, independent recomputations and the verification logs.</p><p>The work was carried out with extensive use of AI systems, disclosed in AI_DISCLOSURE.md. It has not been peer reviewed. No claim of historical priority is made.</p>",
+    "description": "<p>By Chi-Hsuan Lee (also known as 0xseanlee).</p><p>We prove in Lean 4 that some position of the ordinary six-colour 4×4×4 Rubik's Cube cannot be solved in 37 quarter turns of single layers, where any of the four layers on each axis may turn and a half turn counts as two. The record contains the paper, the complete Lean sources, the self-contained statement, the axiom audit, independent recomputations and the verification logs.</p><p>Licences: the Lean sources and programs are under the Apache License 2.0, the paper and the documentation under CC BY 4.0 (see README.md).</p><p>The work was carried out with extensive use of AI systems, disclosed in AI_DISCLOSURE.md. It has not been peer reviewed. No claim of historical priority is made.</p>",
     "keywords": ["Rubik's Cube", "God's number", "4x4x4", "SSQTM", "Lean 4", "formal verification"],
     "related_identifiers": [
       { "identifier": "https://github.com/0xseanlee/rubik-4x4-formal-proofs", "relation": "isSupplementedBy", "resource_type": "software" },
-      { "identifier": "https://github.com/0xseanlee/rubik-4x4-lower-bounds", "relation": "continues", "resource_type": "software" }
+      { "identifier": "https://github.com/0xseanlee/rubik-4x4-lower-bounds", "relation": "continues", "resource_type": "software" },
+      { "identifier": "https://github.com/jamf999/rubik-4x4-gods-number-lower-bounds", "relation": "references", "resource_type": "publication" }
     ]
   }
 }

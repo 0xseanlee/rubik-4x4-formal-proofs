@@ -13,6 +13,8 @@ Research uses AI assistance including Gemini NEON, Claude Code and OpenAI models
 | Verification recorded in `verification/REPORT.md` | Claude Code (Anthropic) |
 | Drafts of `paper/`, `publication/`, `README.md` and this section | Claude Code (Anthropic) |
 | Initial README, VERIFICATION and AI_DISCLOSURE files | assisted by ChatGPT (OpenAI) |
+| Choice of licences (Apache-2.0 for code, CC BY 4.0 for paper and documentation) | Chi-Hsuan Lee (also known as 0xseanlee) |
+| Licence files and mapping, examination and citation of Stanwood's work, updates of 25 December 2026 to the paper and publication files | Claude Code (Anthropic) |
 
 The verification is independent of the proof's production in this sense: a different AI
 system ran it, with its own cube model, its own statement of the theorem and other type

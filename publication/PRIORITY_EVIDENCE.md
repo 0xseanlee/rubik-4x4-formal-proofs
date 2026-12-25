@@ -34,18 +34,56 @@ the research repository. A web search and a GitHub repository search on 25 Decem
 published proof of 38 or more in this metric and no other Lean proof for it. Searches cannot
 exclude unpublished, unindexed or differently named work.
 
-## A related repository that needs the owner's attention
+## Related work: Stanwood, 22 December 2026
 
-https://github.com/jamf999/rubik-4x4-gods-number-lower-bounds was created on GitHub at
-2026-12-22 22:21:23 UTC. Its description reads: "Counting lower bounds for God's number of the
-4x4x4 Rubik's Cube. Lean 4 formal proofs: BTM ≥ 30 (kernel), SSTM ≥ 33, OBTM ≥ 35. Paper +
-verification programs."
+Examined on 25 December 2026 in a read-only clone of
+https://github.com/jamf999/rubik-4x4-gods-number-lower-bounds at commit
+`b5855938971520ad48583e8715552a8f67d4e88d` (SHA-256 of `main.tex`:
+`f37db4573218a56198444e155e9f3c29ab9942f05dae66d3809c76d2e851f924`).
 
-Only this public metadata was seen; the contents were not examined. What follows from the dates:
+* **Author and dates.** Ethan Stanwood, paper "Counting lower bounds for God's number of the
+  4×4×4 Rubik's Cube", dated 22 December 2026. GitHub records the repository as created at
+  2026-12-22 22:21:23 UTC. Its five commits have commit dates from 2026-12-22 22:21:19 UTC
+  (`aa7e20d`, initial release) to 2026-12-23 00:21:25 UTC (`b585593`); the committer's machine
+  sets these dates.
+* **Lean results there** (Lean 4.37.1 with Mathlib): BTM ≥ 30 (`gods_number_btm_30_kernel`,
+  through a quotient of the corner states with 15,309 classes) and OBTM ≥ 35
+  (`gods_number_obtm`), checked by the kernel alone; SSTM ≥ 33 (`gods_number_sstm_33`), which
+  also uses `native_decide`; and the plain counting bounds BTM ≥ 29 and SSTM ≥ 32.
+* **SSQTM.** The subsection "Quarter turns" (Computation `comp:quarter`, Proposition
+  `prop:quarter`) gives the bound 38 by counting over one corner state and parity. The abstract
+  says that "this result is computed and not proved in Lean". Its minimum,
+  516558309204839324658795491559030915072 words against F/2 =
+  1007195772852148772763583237324800000000 positions (ratio 0.512868), is the same integer as the
+  count of even-cost words in the research repository of this project (`QUARTER-TURNS.md`).
 
-* The numbers 33 (SSTM) and 30 (BTM) were public in this project on 17 December, five days before
-  that repository was created.
-* This project has no Lean proof of SSTM ≥ 33 or BTM ≥ 30. It must not claim the first formal
-  proof of either.
-* The description does not mention a quarter-turn metric. Whether the contents do has to be
-  checked before anything is said about being first with SSQTM ≥ 38.
+Statements about this project in `main.tex` at that commit, quoted exactly:
+
+| Line | Text |
+|---:|---|
+| 105 | "The values $30$, $33$ and $38$ were first announced by C.-H.~Lee." |
+| 186 | "Lee announced both values, obtained by counting over a corner state, in a research note of 17~December 2026 and a preprint of 22~December 2026~\cite{Lee26}; according to the documentation of that work, its full formal verification is still outstanding." |
+| 190 | "Lee's announcement came first, and we claim no priority for the numbers; new are the complete formal proof and the analysis of the limits of the method." |
+| 836 | "Lee~\cite{Lee26} obtained the bound $38$ before us by the same argument, and the count given there is equal to the minimum above." |
+
+`Lee26` in its `refs.bib` is the research note of 17 December and preprint v1.0.0 of 22 December,
+with the URL of the research repository and the DOI 10.5281/zenodo.25519972. Its section on
+code availability names commit `c905536` of that repository.
+
+What this does and does not show:
+
+* It is an acknowledgment by another author, written on 22 December 2026, of the sources he knew.
+  It supports the attribution of the values 30, 33 and 38 to this project's announcements. It is
+  not an independent determination of historical priority, and nothing here claims priority.
+* The numbers 33 (SSTM) and 30 (BTM) were public in this project on 17 December, and 38 (SSQTM) on
+  20 December, before that repository was created.
+* This project has no Lean proof of SSTM ≥ 33 or BTM ≥ 30 and must not claim the first formal
+  proof of either. Stanwood's are the earliest complete Lean proofs of these two bounds that we
+  found. His SSTM ≥ 33 uses `native_decide`, so a kernel-only proof of it would still be new (his
+  paper lists it as open).
+* For SSQTM ≥ 38 his paper has an exact computation and no Lean proof. The proof in this
+  repository is the only proof of that bound checked by a proof assistant that we found.
+* His remark that the Lean files of this project take the number of positions over the corner
+  state and the large count of words as hypotheses (lines 187 and 1566) describes the research
+  repository as it was on 22 December. The proof in this repository, created on 25 December, has
+  no such hypotheses: it proves in Lean the count of positions and the count of words it uses.

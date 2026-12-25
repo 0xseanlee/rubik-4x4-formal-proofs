@@ -1,0 +1,9 @@
+Formal proofs for the 4x4x4 Rubik's Cube
+Copyright 2026 Chi-Hsuan Lee (also known as 0xseanlee)
+
+Source code (Lean sources, build files, programs, scripts and workflow files) is licensed
+under the Apache License, Version 2.0 (file LICENSE). The paper and the documentation are
+licensed under the Creative Commons Attribution 4.0 International License (file
+LICENSE-CC-BY-4.0). README.md lists which files fall under which licence.
+
+This work was produced with extensive use of AI systems; see AI_DISCLOSURE.md.

@@ -18,12 +18,18 @@ Nothing below has been published. Steps marked **owner** need Chi-Hsuan Lee (als
 
 - [ ] **owner** Read `PhysicalCube/Statement.lean` and the paper. Confirm that the description of
       your role and of each AI system in `AI_DISCLOSURE.md` and in the acknowledgements is true.
-- [ ] **owner** Look at https://github.com/jamf999/rubik-4x4-gods-number-lower-bounds and decide how to
-      cite it. See `PRIORITY_EVIDENCE.md`. The paper now says that its contents were not examined.
-- [ ] **owner** Choose a licence. Neither repository has one, so others may not reuse the code, and
-      Zenodo asks for one. Add `LICENSE`, `license:` in `CITATION.cff` and `license` in
-      `zenodo-metadata.json`.
-- [ ] **owner** Merge the pull request, or apply the patch under your own name.
+- [x] Stanwood's repository (https://github.com/jamf999/rubik-4x4-gods-number-lower-bounds, commit
+      `b585593`) examined; cited in the paper, `README.md`, `CITATION.cff` and
+      `PRIORITY_EVIDENCE.md`, with exact quotations.
+- [ ] **owner** Check that the wording about Stanwood's work and his acknowledgment is fair and does
+      not overstate what it shows.
+- [x] Licences chosen by the owner on 25 December 2026: Apache-2.0 for source code, CC BY 4.0 for the
+      paper and documentation. `LICENSE`, `LICENSE-CC-BY-4.0`, `NOTICE`, the table in `README.md`,
+      `license:` in `CITATION.cff` and `license` in `zenodo-metadata.json` added. No third-party code
+      is included.
+- [ ] **owner** Confirm the file-to-licence table in `README.md`.
+- [ ] **owner** Apply the patch under your own name (the chosen method), keeping pull request #1 and
+      its history as they are.
 - [ ] Check that continuous integration passes on `main`.
 
 ## Release
