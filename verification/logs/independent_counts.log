@@ -1,0 +1,31 @@
+$ python3 -I verification/independent_count.py --all
+wing stickers split in two orbits of 24: ok
+every single-layer quarter flips sign(corners)*sign(wings), and sign(centres)=sign(corners): ok
+SSQTM axis-block cost histogram: [(0, 1), (1, 8), (2, 22), (3, 24), (4, 9)]
+tracked corner (-3, -3, 3): min even count <=36 = 695226333184532642251446996985524031488000
+  half-fibre population = 725180956453547116389779930873856000000000; ratio = 0.95869359; classes below population: 7/5103
+  classes attaining the minimum: 1
+  equals the integer proved in Lean, and is below the population: True
+tracked corner (-3, 3, -3): min even count <=36 = 695226333184532642251446996985524031488000
+  half-fibre population = 725180956453547116389779930873856000000000; ratio = 0.95869359; classes below population: 7/5103
+  classes attaining the minimum: 1
+tracked corner (-3, 3, 3): min even count <=36 = 732925148231195881039609138983601725958144
+  half-fibre population = 725180956453547116389779930873856000000000; ratio = 1.01067898; classes below population: 0/5103
+  classes attaining the minimum: 2
+tracked corner (3, -3, -3): min even count <=36 = 765469578849815260845162660641974841198592
+  half-fibre population = 725180956453547116389779930873856000000000; ratio = 1.05555665; classes below population: 0/5103
+  classes attaining the minimum: 4
+tracked corner (3, -3, 3): min even count <=36 = 770273513154260583286953345772027426991104
+  half-fibre population = 725180956453547116389779930873856000000000; ratio = 1.06218111; classes below population: 0/5103
+  classes attaining the minimum: 2
+tracked corner (3, 3, -3): min even count <=36 = 770273513154260583286953345772027426991104
+  half-fibre population = 725180956453547116389779930873856000000000; ratio = 1.06218111; classes below population: 0/5103
+  classes attaining the minimum: 2
+tracked corner (3, 3, 3): min even count <=36 = 772156157042520423910966582020174025724416
+  half-fibre population = 725180956453547116389779930873856000000000; ratio = 1.06477721; classes below population: 0/5103
+  classes attaining the minimum: 4
+EXIT 0
+$ python3 -I verification/independent_bfs.py
+quarter turns only: [1, 24, 450, 8328, 154035]
+half turns cost 1:  [1, 36, 999, 27186] (published: 1, 36, 999, 27186)
+EXIT 0

@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper and the version of the repository you used."
+type: software
+title: "A Formally Verified Lower Bound of 38 Single-Slice Quarter Turns for the 4×4×4 Rubik's Cube"
+authors:
+  - family-names: Lee
+    given-names: Chi-Hsuan
+    alias: 0xseanlee
+    affiliation: Independent Researcher
+version: 1.0.0
+date-released: "2026-12-25"
+# Apache-2.0 covers the code; the paper and documentation are CC BY 4.0 (see LICENSING.md).
+license: Apache-2.0
+repository-code: "https://github.com/0xseanlee/rubik-4x4-formal-proofs"
+abstract: >-
+  Lean 4 proof that some reachable position of the ordinary six-colour 4×4×4 Rubik's Cube
+  cannot be solved in 37 single-slice quarter turns, where a half turn counts as two moves.
+  By Chi-Hsuan Lee (also known as 0xseanlee).
+keywords:
+  - "Rubik's Cube"
+  - "God's number"
+  - "4x4x4"
+  - "SSQTM"
+  - "Lean 4"
+  - "formal verification"
+references:
+  - type: article
+    title: "Candidate Lower Bounds and Conditional Upper Bounds on God's Number of the 4×4×4 Rubik's Cube"
+    authors:
+      - family-names: Lee
+        given-names: Chi-Hsuan
+    version: 1.0.0
+    year: 2026
+    url: "https://github.com/0xseanlee/rubik-4x4-lower-bounds"

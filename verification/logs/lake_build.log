@@ -1,0 +1,237 @@
+Fri Dec 25 02:55:06 UTC 2026
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Lake version 5.0.0-src+6be762c (Lean version 4.37.1)
+4
+Mem:           16087         555       12969          16        2909       15531
+$ lake build
+✔ [5/39] Built PhysicalCube.Statement (313ms)
+⚠ [7/39] Built Rubik4x4.CubeModel (10s)
+warning: Rubik4x4/CubeModel.lean:204:32: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9/39] Built Rubik4x4.StabilizerData (820ms)
+✔ [11/39] Built Rubik4x4.Metrics (57s)
+✔ [13/39] Built Rubik4x4.FiberCard (24s)
+⚠ [15/39] Built Rubik4x4.LowerBound (38s)
+warning: Rubik4x4/LowerBound.lean:70:19: This simp argument is unused:
+  heq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:159:68: This simp argument is unused:
+  hjb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hj_gt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:167:90: This simp argument is unused:
+  hjb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [show ¬j.val < b.val by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:176:36: This simp argument is unused:
+  show ¬j = i by intro h; subst h; omega
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hia]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:191:61: This simp argument is unused:
+  hia
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hne_ab]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:197:61: This simp argument is unused:
+  hia
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hne_ab]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:204:63: This simp argument is unused:
+  hia
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:204:68: This simp argument is unused:
+  hib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hia]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:205:63: This simp argument is unused:
+  hia
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [show ¬a.val < i.val by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:213:65: This simp argument is unused:
+  hia
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:213:70: This simp argument is unused:
+  hib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hia]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:214:65: This simp argument is unused:
+  hia
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi_gta, hi_ltb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:219:65: This simp argument is unused:
+  hia
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:219:70: This simp argument is unused:
+  hib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hia]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:220:65: This simp argument is unused:
+  hia
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi_ltb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:296:20: This simp argument is unused:
+  h2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Rubik4x4/LowerBound.lean:298:18: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [17/39] Built Rubik4x4.PackedNat (2.5s)
+warning: Rubik4x4/PackedNat.lean:682:43: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Rubik4x4/PackedNat.lean:682:55: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+ℹ [19/39] Built Rubik4x4 (162ms)
+info: Rubik4x4.lean:8:0: 'Rubik4x4.lower_bound_anchored' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rubik4x4.lean:9:0: 'Rubik4x4.lower_bound_anchored_ssqtm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rubik4x4.lean:10:0: 'Rubik4x4.exists_rank_dpTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rubik4x4.lean:11:0: 'Rubik4x4.exists_rank_dpEvenTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [21/39] Built Rubik4x4.CornerQuotient (1.5s)
+✔ [23/39] Built Rubik4x4.Q5103Core (10s)
+✔ [25/39] Built Rubik4x4.Q5103Ops0 (25s)
+✔ [27/39] Built Rubik4x4.Q5103Ops2 (27s)
+✔ [29/39] Built Rubik4x4.Q5103Ops1 (28s)
+✔ [31/39] Built Rubik4x4.KernelSSQTM38 (9.7s)
+✔ [34/39] Built PhysicalCube.Proof (18s)
+ℹ [37/39] Built AxiomAudit (987ms)
+info: AxiomAudit.lean:69:0: closure of the final theorems: 4906 constants, axioms [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:69:0: exempt compiler auxiliaries (27): [Rubik4x4.evalWholeWord._unsafe_rec,
+ Rubik4x4.Perm.packAux._unsafe_rec,
+ Rubik4x4.Perm.pow._unsafe_rec,
+ Rubik4x4.evalMoves._unsafe_rec,
+ Rubik4x4.Metric.ctorIdx._impl,
+ Rubik4x4.evalCanWord._unsafe_rec,
+ Rubik4x4.IsCanonical._unsafe_rec,
+ Rubik4x4.Metric.ctorIdx,
+ Rubik4x4.wordCost._unsafe_rec,
+ Rubik4x4.revNegCanWord._unsafe_rec,
+ Rubik4x4.evalAncWord._unsafe_rec,
+ Rubik4x4.evenFyAux._unsafe_rec,
+ Rubik4x4.fact._unsafe_rec,
+ Rubik4x4.xorFin._unsafe_rec,
+ Rubik4x4.packOf._unsafe_rec,
+ Rubik4x4.dpEnd._unsafe_rec,
+ Rubik4x4.sumFin._unsafe_rec,
+ Rubik4x4.indexOfBlock.go._unsafe_rec,
+ Rubik4x4.dpAvail._unsafe_rec,
+ Rubik4x4.iterateN._unsafe_rec,
+ Rubik4x4.sumFinPrefix._unsafe_rec,
+ Rubik4x4.specMaskFastAux._unsafe_rec,
+ Rubik4x4.KernelSSQTM38.evalCornerFastAux._unsafe_rec,
+ Rubik4x4.KernelSSQTM38.bSafe._unsafe_rec,
+ Rubik4x4.KernelSSQTM38.bLoop._unsafe_rec,
+ Rubik4x4.KernelSSQTM38.runLoopGen._unsafe_rec,
+ PhysicalCube.run._unsafe_rec]
+info: AxiomAudit.lean:69:0: project modules and constants: [(Rubik4x4.CubeModel, 270),
+ (Rubik4x4.Metrics, 225),
+ (Rubik4x4.StabilizerData, 140),
+ (Rubik4x4.FiberCard, 222),
+ (Rubik4x4.LowerBound, 258),
+ (Rubik4x4.PackedNat, 284),
+ (Rubik4x4.CornerQuotient, 154),
+ (Rubik4x4.Q5103Core, 111),
+ (Rubik4x4.Q5103Ops0, 76),
+ (Rubik4x4.Q5103Ops1, 102),
+ (Rubik4x4.Q5103Ops2, 102),
+ (Rubik4x4.KernelSSQTM38, 248),
+ (PhysicalCube.Statement, 98),
+ (PhysicalCube.Proof, 69)]
+info: AxiomAudit.lean:69:0: project constants: 2359, of which theorems: 1637
+info: AxiomAudit.lean:69:0: constants in the transitive closure: 5406
+info: AxiomAudit.lean:69:0: axioms in the transitive closure: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:69:0: axiom audit passed
+info: AxiomAudit.lean:114:0: Rubik4x4.lower_bound_SSQTM_38 : ∃ s, Rubik4x4.Reachable s ∧ ¬Rubik4x4.SolvableIn Rubik4x4.Metric.SSQTM 37 s
+info: AxiomAudit.lean:115:0: 'Rubik4x4.lower_bound_SSQTM_38' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:116:0: def PhysicalCube.Statement : Prop :=
+∃ s, PhysicalCube.Reachable s ∧ ¬PhysicalCube.SolvableIn 37 s
+info: AxiomAudit.lean:117:0: PhysicalCube.lower_bound_38 : PhysicalCube.Statement
+info: AxiomAudit.lean:118:0: 'PhysicalCube.lower_bound_38' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (39 jobs).
+	Command being timed: "lake build"
+	User time (seconds): 290.27
+	System time (seconds): 11.50
+	Percent of CPU this job got: 148%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:23.16
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7233508
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 127
+	Minor (reclaiming a frame) page faults: 1288205
+	Voluntary context switches: 134025
+	Involuntary context switches: 40649
+	Swaps: 0
+	File system inputs: 1224
+	File system outputs: 57816
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+EXIT 0
+Fri Dec 25 02:58:29 UTC 2026
