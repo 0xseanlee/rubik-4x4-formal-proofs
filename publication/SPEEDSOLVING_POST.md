@@ -25,6 +25,12 @@ other proof checkers. There is a short file with just the statement, so you can 
 or block turns, does not give an actual hard scramble, and does not give the exact number. It has
 not been peer reviewed.
 
+**Related work.** Independently, Ethan Stanwood's paper of 22 December 2026
+(https://github.com/jamf999/rubik-4x4-gods-number-lower-bounds) proves block-turn ≥ 30, outer-block-turn
+≥ 35 and single-slice ≥ 33 (half turns allowed) in Lean, and computes the same count for 38 in this
+metric without a Lean proof. His paper says that the values 30, 33 and 38 were first announced in my
+earlier notes. The Lean proofs of 30 and 33 are his; this post is only about 38.
+
 **AI use.** The Lean proof was written by Gemini and checked by Claude Code, which also wrote the
 separate statement and the paper draft. I coordinated the project. Details are in AI_DISCLOSURE.md.
 
