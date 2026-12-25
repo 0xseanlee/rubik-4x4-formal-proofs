@@ -30,6 +30,11 @@
         "identifier": "https://github.com/0xseanlee/rubik-4x4-lower-bounds",
         "relation": "continues",
         "resource_type": "software"
+      },
+      {
+        "identifier": "https://github.com/jamf999/rubik-4x4-gods-number-lower-bounds",
+        "relation": "references",
+        "resource_type": "publication"
       }
     ],
     "access_right": "open",

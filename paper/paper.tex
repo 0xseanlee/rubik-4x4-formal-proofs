@@ -136,9 +136,11 @@ The build, the audit and its negative tests, the model counts, the independent i
 
 These checks were carried out by an AI system other than the one that wrote the library (see the acknowledgements). No human referee has reviewed the work yet.
 
-\section{Scope}
+\section{Scope and related work}
 
-The theorem concerns the largest distance to the solved position in the single-slice quarter-turn metric only. The candidate bounds of the earlier preprint for other metrics are not covered by this paper. A public repository created on 22 December 2026 describes Lean proofs of lower bounds in the single-slice, block and outer-block metrics with half turns~\cite{jamf}. Its description does not mention quarter-turn metrics, and we have not examined its contents.
+The theorem concerns the largest distance to the solved position in the single-slice quarter-turn metric only. The candidate bounds of the earlier preprint for other metrics are not covered by this paper.
+
+Stanwood~\cite{stanwood} proves in Lean~4, with the Mathlib library, the lower bounds 30 for the block-turn metric and 35 for the outer-block-turn metric with the kernel alone, and 33 for the single-slice metric with half turns with the help of the compiler (\code{native\_decide}). For the single-slice quarter-turn metric his paper obtains 38 by counting over one corner state together with the parity argument; it states that this result is computed and not proved in Lean. His minimum count of words, 516558309204839324658795491559030915072, equals the one in the earlier preprint of this project. His paper states that the values 30, 33 and 38 were first announced by the present author. We know of no other proof of the bound 38 that is checked by a proof assistant. His remark that the earlier Lean files of this project take the number of positions and the count of words as hypotheses concerns the research repository as of 22 December 2026; in the present proof both integers are proved in Lean.
 
 The code, the logs and the instructions for repeating every check are at \url{https://github.com/0xseanlee/rubik-4x4-formal-proofs}. With the pinned toolchain, \code{lake build} rebuilds the proof and runs the axiom audit; the file \code{REPRODUCIBILITY.md} lists the remaining commands. The original code is licensed under Apache-2.0, and this paper and the documentation under CC BY 4.0.
 
@@ -153,6 +155,6 @@ This project was carried out with extensive use of AI systems, coordinated by th
 \bibitem{bonzio} S.~Bonzio, A.~Loi and L.~Peruzzi, \emph{The first law of cubology for the Rubik's Revenge}, arXiv:1611.07437, 2016.
 \bibitem{lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 Theorem Prover and Programming Language}, CADE~28, LNCS 12699, 2021, pp.~625--635.
 \bibitem{preprint} C.-H.~Lee, \emph{Candidate Lower Bounds and Conditional Upper Bounds on God's Number of the $4\times4\times4$ Rubik's Cube}, version 1.0.0, 22 December 2026. \url{https://github.com/0xseanlee/rubik-4x4-lower-bounds}
-\bibitem{jamf} \emph{rubik-4x4-gods-number-lower-bounds}, GitHub repository by user jamf999, created 22 December 2026. \url{https://github.com/jamf999/rubik-4x4-gods-number-lower-bounds}
+\bibitem{stanwood} E.~Stanwood, \emph{Counting lower bounds for God's number of the $4\times4\times4$ Rubik's Cube}, 22 December 2026. GitHub repository jamf999/rubik-4x4-gods-number-lower-bounds, commit \code{b585593}. \url{https://github.com/jamf999/rubik-4x4-gods-number-lower-bounds}
 \end{thebibliography}
 \end{document}
