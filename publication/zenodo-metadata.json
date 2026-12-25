@@ -6,13 +6,33 @@
     "version": "1.0.0",
     "language": "eng",
     "creators": [
-      { "name": "Lee, Chi-Hsuan", "affiliation": "Independent Researcher" }
+      {
+        "name": "Lee, Chi-Hsuan",
+        "affiliation": "Independent Researcher"
+      }
     ],
-    "description": "<p>By Chi-Hsuan Lee (also known as 0xseanlee).</p><p>We prove in Lean 4 that some position of the ordinary six-colour 4×4×4 Rubik's Cube cannot be solved in 37 quarter turns of single layers, where any of the four layers on each axis may turn and a half turn counts as two. The record contains the paper, the complete Lean sources, the self-contained statement, the axiom audit, independent recomputations and the verification logs.</p><p>The work was carried out with extensive use of AI systems, disclosed in AI_DISCLOSURE.md. It has not been peer reviewed. No claim of historical priority is made.</p>",
-    "keywords": ["Rubik's Cube", "God's number", "4x4x4", "SSQTM", "Lean 4", "formal verification"],
+    "description": "<p>By Chi-Hsuan Lee (also known as 0xseanlee).</p><p>We prove in Lean 4 that some position of the ordinary six-colour 4×4×4 Rubik's Cube cannot be solved in 37 quarter turns of single layers, where any of the four layers on each axis may turn and a half turn counts as two. The record contains the paper, the complete Lean sources, the self-contained statement, the axiom audit, independent recomputations and the verification logs.</p><p>Licences: the paper and documentation are CC BY 4.0; the original code is Apache-2.0 (see LICENSING.md in the archive).</p><p>The work was carried out with extensive use of AI systems, disclosed in AI_DISCLOSURE.md. It has not been peer reviewed. No claim of historical priority is made.</p>",
+    "keywords": [
+      "Rubik's Cube",
+      "God's number",
+      "4x4x4",
+      "SSQTM",
+      "Lean 4",
+      "formal verification"
+    ],
     "related_identifiers": [
-      { "identifier": "https://github.com/0xseanlee/rubik-4x4-formal-proofs", "relation": "isSupplementedBy", "resource_type": "software" },
-      { "identifier": "https://github.com/0xseanlee/rubik-4x4-lower-bounds", "relation": "continues", "resource_type": "software" }
-    ]
+      {
+        "identifier": "https://github.com/0xseanlee/rubik-4x4-formal-proofs",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "https://github.com/0xseanlee/rubik-4x4-lower-bounds",
+        "relation": "continues",
+        "resource_type": "software"
+      }
+    ],
+    "access_right": "open",
+    "license": "cc-by-4.0"
   }
 }

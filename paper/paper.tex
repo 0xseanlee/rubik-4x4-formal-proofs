@@ -20,7 +20,7 @@
 \newcommand{\code}[1]{\texttt{#1}}
 \title{A Formally Verified Lower Bound of 38 Single-Slice\\ Quarter Turns for the $4\times4\times4$ Rubik's Cube}
 \author{Chi-Hsuan Lee (also known as 0xseanlee)\\ \small Independent Researcher}
-\date{Version 1.0.0 (release candidate), December 2026}
+\date{Version 1.0.0, December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -132,20 +132,22 @@ A successful build shows that the theorem follows from the definitions. It does 
 \item \emph{The model.} The definitions of the statement were executed. Up to rotation they give $1$, $24$, $450$, $8328$ positions at distances $0$ to $3$, in agreement with a separate Python model. When half turns also cost one, they give $1$, $36$, $999$, $27186$, the values published by Norskog~\cite{norskog}.
 \end{itemize}
 
+The build, the audit and its negative tests, the model counts, the independent integers and the two further type checkers also ran in continuous integration on GitHub Actions; the replay from an empty environment was run once, locally.
+
 These checks were carried out by an AI system other than the one that wrote the library (see the acknowledgements). No human referee has reviewed the work yet.
 
 \section{Scope}
 
 The theorem concerns the largest distance to the solved position in the single-slice quarter-turn metric only. The candidate bounds of the earlier preprint for other metrics are not covered by this paper. A public repository created on 22 December 2026 describes Lean proofs of lower bounds in the single-slice, block and outer-block metrics with half turns~\cite{jamf}. Its description does not mention quarter-turn metrics, and we have not examined its contents.
 
-The code, the logs and the instructions for repeating every check are at \url{https://github.com/0xseanlee/rubik-4x4-formal-proofs}.
+The code, the logs and the instructions for repeating every check are at \url{https://github.com/0xseanlee/rubik-4x4-formal-proofs}. With the pinned toolchain, \code{lake build} rebuilds the proof and runs the axiom audit; the file \code{REPRODUCIBILITY.md} lists the remaining commands. The original code is licensed under Apache-2.0, and this paper and the documentation under CC BY 4.0.
 
 \section*{Acknowledgements and use of AI}
 
 This project was carried out with extensive use of AI systems, coordinated by the author. The Lean library \code{Rubik4x4}, including its formal proofs, was written by Google's Gemini (project name NEON). Anthropic's Claude Code wrote the self-contained statement, its transfer proof, the audit, the independent programs and the continuous-integration setup, carried out the verification described above, and drafted this paper. OpenAI models assisted in the project and with setting up the repository. The earlier counting argument and programs on which the library builds were also produced with AI assistance. AI systems are not authors. The author is responsible for the content.
 
 \begin{thebibliography}{9}
-\bibitem{hoey} D.~Hoey, \emph{Lower bounds for the 4x4x4 (Long)}, Cube Lovers mailing list, 1 June 1982.
+\bibitem{hoey} D.~Hoey, \emph{Lower bounds for the 4x4x4 (Long)}, Cube Lovers mailing list, 1 June 1982. \url{https://www.math.rwth-aachen.de/~Martin.Schoenert/Cube-Lovers/Dan_Hoey__Lower_bounds_for_the_4x4x4_%28Long%29.html}
 \bibitem{norskog} B.~Norskog, \emph{Number of 4x4x4 positions for up to 5 moves}, Domain of the Cube Forum, 10 July 2011. \url{http://forum.cubeman.org/?q=node/view/235}
 \bibitem{rokicki} T.~Rokicki, \emph{Lower Bounds for n x n x n Rubik's Cubes (through n=20) in Six Metrics}, Domain of the Cube Forum, 18 July 2011. \url{http://forum.cubeman.org/?q=node/view/236}
 \bibitem{bonzio} S.~Bonzio, A.~Loi and L.~Peruzzi, \emph{The first law of cubology for the Rubik's Revenge}, arXiv:1611.07437, 2016.

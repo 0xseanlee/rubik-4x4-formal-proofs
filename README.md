@@ -18,6 +18,8 @@ The proof is written in Lean 4.37.1 and uses only its core library. It contains 
 | [`PhysicalCube/Statement.lean`](PhysicalCube/Statement.lean) | the complete statement, without imports |
 | [`paper/paper.pdf`](paper/paper.pdf) | the argument and its formalisation |
 | [`verification/REPORT.md`](verification/REPORT.md) | what was checked, how, and what was not |
+| [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) | how to repeat every check |
+| [`verification/CI_EVIDENCE.md`](verification/CI_EVIDENCE.md) | the continuous-integration runs |
 | [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md) | who and what produced each part |
 
 ## Build
@@ -39,4 +41,9 @@ BTM ≥ 30 are candidates and are not proved in this repository. Experiments, co
 upper-bound work stay in the [original research repository](https://github.com/0xseanlee/rubik-4x4-lower-bounds).
 
 The work has not been peer reviewed. DOI pending. No claim of historical priority is made.
-No licence has been chosen yet.
+
+## Licence and citation
+
+Original code: [Apache-2.0](LICENSE). Original paper and documentation:
+[CC BY 4.0](LICENSE-CC-BY-4.0). [LICENSING.md](LICENSING.md) says which file is which.
+To cite this work, use [CITATION.cff](CITATION.cff).

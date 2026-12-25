@@ -1,43 +1,59 @@
 # Release checklist
 
-Nothing below has been published. Steps marked **owner** need Chi-Hsuan Lee (also known as
-0xseanlee).
+Nothing has been published. Every step below is for Chi-Hsuan Lee (also known as 0xseanlee),
+in this order.
 
-## Ready
+## 1. Review and approve
 
-- [x] Lean sources, byte-identical to the archive received, with hashes
-- [x] Clean offline build, axiom audit, other proof checkers ([report](../verification/REPORT.md))
-- [x] Review of the cube model and an independent statement of the theorem
-- [x] Continuous integration (`.github/workflows/lean.yml`)
-- [x] Paper, LaTeX and PDF, English
-- [x] `CITATION.cff`, `AI_DISCLOSURE.md`, `SHA256SUMS`
-- [x] Zenodo metadata and bundle script, no DOI
-- [x] Dated evidence and announcement draft
-
-## Before the release
-
-- [ ] **owner** Read `PhysicalCube/Statement.lean` and the paper. Confirm that the description of
-      your role and of each AI system in `AI_DISCLOSURE.md` and in the acknowledgements is true.
-- [ ] **owner** Look at https://github.com/jamf999/rubik-4x4-gods-number-lower-bounds and decide how to
-      cite it. See `PRIORITY_EVIDENCE.md`. The paper now says that its contents were not examined.
-- [ ] **owner** Choose a licence. Neither repository has one, so others may not reuse the code, and
-      Zenodo asks for one. Add `LICENSE`, `license:` in `CITATION.cff` and `license` in
-      `zenodo-metadata.json`.
-- [ ] **owner** Merge the pull request, or apply the patch under your own name.
-- [ ] Check that continuous integration passes on `main`.
-
-## Release
-
-- [ ] Set the version to 1.0.0 and add `date-released` in `CITATION.cff`; remove "release
-      candidate" from the paper's date line, rebuild the PDF, and regenerate `SHA256SUMS` with
+- [ ] Read `PhysicalCube/Statement.lean` and `paper/paper.pdf`.
+- [ ] Confirm that `AI_DISCLOSURE.md` and the paper's acknowledgements describe your role and
+      that of each AI system truthfully.
+- [ ] Approve the licences in `LICENSING.md` (Apache-2.0 for code, CC BY 4.0 for the paper and
+      documentation).
+- [ ] Look at https://github.com/jamf999/rubik-4x4-gods-number-lower-bounds . The paper cites it
+      from its public description only and says that its contents were not examined. If it states
+      an SSQTM bound, revise the paper and `PRIORITY_EVIDENCE.md` first.
+- [ ] If you release after 25 December 2026, change `date-released` in `CITATION.cff`, then run
       `publication/make_sums.sh`.
-- [ ] **owner** Create a draft on Zenodo and reserve a DOI there. Only then add the DOI to the paper,
-      `CITATION.cff` and `README.md`. The DOI `10.5281/zenodo.25519972` printed in the earlier
-      preprint belongs to that work and must not be reused here. Whether that record was ever
-      published was not checked.
-- [ ] Tag `v1.0.0` and run `publication/make_bundle.sh v1.0.0`. Upload the bundle and the paper.
-- [ ] **owner** Publish the record. This cannot be undone.
-- [ ] **owner** Add the DOI to `SPEEDSOLVING_POST.md` and post it.
+
+## 2. Put it on `main` (one of the two)
+
+**A. Merge.** Merge the release pull request with **Create a merge commit**. Squashing may add an
+AI co-author trailer. The history of pull request #1 is kept, and GitHub will show #1 as merged.
+
+**B. Submit under your own name.** With `owner.patch` and `COMMIT_MESSAGE.txt` as supplied:
+
+```sh
+git clone https://github.com/0xseanlee/rubik-4x4-formal-proofs && cd rubik-4x4-formal-proofs
+git switch -c owner/v1.0.0 origin/main
+git apply --index --whitespace=nowarn /path/to/owner.patch
+sha256sum --quiet -c SHA256SUMS
+git commit -F /path/to/COMMIT_MESSAGE.txt      # your own git name and email
+git push -u origin owner/v1.0.0                # then open a pull request and merge it
+```
+
+Then close the earlier pull requests with a link to yours. Do not delete their branches.
+
+- [ ] Continuous integration passes on `main`.
+
+## 3. Zenodo (reserve the DOI first)
+
+- [ ] zenodo.org, **New upload**. Choose "Get a DOI now" to reserve a DOI. The DOI
+      `10.5281/zenodo.25519972` in the earlier preprint belongs to that work; do not reuse it.
+- [ ] Optional, to print the DOI in the release: add it to `paper/paper.tex`, `CITATION.cff`
+      (`doi:`) and `README.md`, rebuild the PDF, run `publication/make_sums.sh`, commit and merge.
+- [ ] On an up-to-date `main`: `publication/make_bundle.sh HEAD`. Upload the files in `dist/`.
+- [ ] Fill the form from `publication/zenodo-metadata.json`. Licence: CC BY 4.0, and add
+      Apache-2.0 for the code. Save as draft.
+
+## 4. Publish (cannot be undone on Zenodo)
+
+- [ ] GitHub, **Releases**, open the draft `v1.0.0`. Set its target to the commit now on `main`.
+      Attach the files from `dist/`. **Publish release.**
+- [ ] Zenodo: **Publish**.
+- [ ] Add the DOI to `README.md`, `CITATION.cff` and `SPEEDSOLVING_POST.md`, then post.
+
+Do not also switch on Zenodo's GitHub integration for this release; it would create a second record.
 
 ## Not part of this release
 
