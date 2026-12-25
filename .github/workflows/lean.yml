@@ -1,0 +1,59 @@
+name: Lean
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LEAN_VERSION: 4.37.1
+  # SHA-256 of lean-4.37.1-linux.tar.zst as used for the recorded verification.
+  LEAN_SHA256: dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: File hashes
+        run: sha256sum --quiet -c SHA256SUMS
+
+      - name: Lean sources are the audited ones
+        run: sha256sum --quiet -c verification/original-sources.sha256
+
+      - name: Install the pinned Lean toolchain
+        run: |
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v$LEAN_VERSION"
+          curl -fsSL --retry 3 -o /tmp/lean.tar.zst \
+            "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          echo "$LEAN_SHA256  /tmp/lean.tar.zst" | sha256sum -c
+          mkdir -p "$HOME/lean" && tar --zstd -xf /tmp/lean.tar.zst -C "$HOME/lean"
+          echo "$HOME/lean/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+
+      - name: Forbidden words in the sources
+        run: python3 -I verification/scan_sources.py Rubik4x4 PhysicalCube
+
+      - name: Build the proof and the axiom audit from scratch
+        run: |
+          rm -rf .lake
+          lake build
+
+      - name: The audit rejects bad input
+        run: verification/test_audit.sh
+
+      - name: Small-depth counts of the Lean model
+        run: lake exe model_tests
+
+      - name: Independent counts
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq python3-numpy
+          /usr/bin/python3 -I verification/independent_count.py
+          /usr/bin/python3 -I verification/independent_bfs.py
+
+      - name: Other proof checkers
+        run: verification/recheck_kernels.sh

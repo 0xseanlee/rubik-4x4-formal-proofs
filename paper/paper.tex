@@ -1,0 +1,158 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,newunicodechar,placeins}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A Formally Verified Lower Bound of 38 Single-Slice Quarter Turns for the 4x4x4 Rubik's Cube},pdfauthor={Chi-Hsuan Lee (also known as 0xseanlee)}}
+\newunicodechar{∃}{\ensuremath{\exists}}
+\newunicodechar{∀}{\ensuremath{\forall}}
+\newunicodechar{∧}{\ensuremath{\wedge}}
+\newunicodechar{¬}{\ensuremath{\neg}}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{≤}{\ensuremath{\le}}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\code}[1]{\texttt{#1}}
+\title{A Formally Verified Lower Bound of 38 Single-Slice\\ Quarter Turns for the $4\times4\times4$ Rubik's Cube}
+\author{Chi-Hsuan Lee (also known as 0xseanlee)\\ \small Independent Researcher}
+\date{Version 1.0.0, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove in Lean~4 that some position of the ordinary six-colour $4\times4\times4$ Rubik's Cube cannot be solved in 37 quarter turns of single layers, where any of the four layers on each axis may turn and a half turn counts as two. The proof counts, for a set of 720 arrangements of the corners, the positions of one permutation parity and compares them with the number of normalised move sequences of even cost at most 36 that can reach them. There are more positions than sequences. Lean's kernel checks the whole argument, including both integers, and the final theorem depends only on the three standard axioms of Lean. We also restate the theorem in a short file that uses none of the library's definitions and calls a position solved when every face shows one colour. The compiled proof was accepted by two further type checkers, and the decisive integer was recomputed by a separate program.
+\end{abstract}
+
+\section{Result}
+
+Write the layers on each axis as $0,1,2,3$. A move of the \emph{single-slice quarter-turn metric} (SSQTM) turns one layer, outer or inner, by $90^\circ$ in either direction. A position is reachable if it arises from the solved cube by such moves. It is solved if each of the six faces shows a single colour, so all 24 orientations of the solved cube count as solved. The four centre pieces of one colour are indistinguishable.
+
+\begin{theorem}\label{main}
+There is a reachable position of the $4\times4\times4$ cube that no sequence of at most $37$ single-slice quarter turns solves. Hence $G_{\mathrm{SSQTM}}(4\times4\times4)\ge 38$.
+\end{theorem}
+
+Rokicki's 2011 table of counting bounds gives 37 for this metric~\cite{rokicki}. Hoey proposed in 1982 to count sequences separately for each value of a quotient of the cube group~\cite{hoey}, which is the idea used here. An earlier preprint of this project~\cite{preprint} announced 38 as a candidate, with exact computer counts but without a complete formal proof. The present paper supplies that proof. It makes no claim about the exact value and none about historical priority.
+
+\section{The statement in Lean}\label{statement}
+
+The file \code{PhysicalCube/Statement.lean} imports nothing beyond Lean's prelude. Its essential content is the following; \code{Pos} is a triple of layer numbers, and a \code{Face} is an axis together with a side.
+
+{\small
+\begin{verbatim}
+def Visible (p : Pos) (f : Face) : Prop :=
+  p.layer f.axis = if f.far then 3 else 0
+def start : State := fun _ f => f
+def turn (a : Fin 3) (k : Fin 4) (s : State) : State := fun p f =>
+  if p.layer a = k then s (rotPos a p) (rotFace a f) else s p f
+inductive Reachable : State → Prop
+  | start : Reachable start
+  | turn (a : Fin 3) (k : Fin 4) {s : State} :
+      Reachable s → Reachable (turn a k s)
+def Solved (s : State) : Prop :=
+  ∀ (f : Face) (p q : Pos), Visible p f → Visible q f → s p f = s q f
+def SolvableIn (n : Nat) (s : State) : Prop :=
+  ∃ w : List Move, w.length ≤ n ∧ Solved (run w s)
+def Statement : Prop := ∃ s : State, Reachable s ∧ ¬ SolvableIn 37 s
+\end{verbatim}
+}
+
+Here \code{rotPos} and \code{rotFace} are the quarter rotation of space on positions and on directions, and a \code{Move} is an axis, a layer and a direction. The theorem \code{PhysicalCube.lower\_bound\_38} has type \code{Statement}. A reader who accepts these definitions and the Lean kernel needs to trust no other part of the development.
+
+\section{Proof}
+
+\paragraph{Anchoring.} Let $\lambda_{a,k}$ be the quarter turn of layer $k$ on axis $a$, acting on the 96 sticker places. Turning all four layers of an axis rotates the whole cube, so $\lambda_{a,0}$ equals the inverse of $\lambda_{a,1}\lambda_{a,2}\lambda_{a,3}$ followed by a rotation. Rotations permute the moves by conjugation. Every element of the group is therefore $qr$, where $r$ is one of the 24 rotations and $q$ is a product of turns of layers $1,2,3$. Such a $q$ leaves the corner at $(0,0,0)$ in place, which makes the decomposition unique. Positions up to rotation are the colourings reached by these anchored elements $q$.
+
+\paragraph{Normal form.} Turns on one axis commute and combine to a vector $u=(u_1,u_2,u_3)\in(\Z/4)^3$ of powers of the layers $1,2,3$. With $|x|$ the distance from $x$ to $0$ in $\Z/4$, the least number of quarter turns with this effect, up to rotation, is
+\[ c(u)=\min_{t\in\Z/4}\bigl(|t|+|u_1+t|+|u_2+t|+|u_3+t|\bigr),\qquad c(u)\equiv u_1+u_2+u_3 \pmod 2 . \]
+Merging neighbouring vectors on the same axis and deleting zero vectors turns any sequence of $n$ moves into a word of nonzero vectors on alternating axes, with the same anchored effect, cost at most $n$ and cost congruent to $n$ modulo $2$. Only layer 3 moves the free corners. Table~\ref{blocks} lists the 63 nonzero vectors.
+
+\begin{table}[ht]\centering
+\begin{tabular}{c|rrrr|r}
+\toprule
+cost & $u_3=0$ & $1$ & $2$ & $3$ & total\\ \midrule
+1 & 4 & 2 & 0 & 2 & 8\\
+2 & 6 & 6 & 4 & 6 & 22\\
+3 & 4 & 6 & 8 & 6 & 24\\
+4 & 1 & 2 & 4 & 2 & 9\\ \bottomrule
+\end{tabular}
+\caption{Number of nonzero vectors $u$ by cost and by the power $u_3$ of the layer that moves corners.}\label{blocks}
+\end{table}
+
+\paragraph{Parity.} Let $\varepsilon$ be the sign of the permutation of the corners times the sign of the permutation of the 24 wings. An outer quarter turn is a 4-cycle on corners and two 4-cycles on wings; an inner one is a single 4-cycle on wings. Each move therefore reverses $\varepsilon$, and rotations, being products of four moves, preserve it. A position with $\varepsilon=+1$ can be solved only by an even number of moves. If it is solvable in at most 37 moves, it is solvable in at most 36.
+
+\paragraph{The positions counted.} Project an anchored element to the place of one fixed corner piece and the twists found at the seven free corner places. The twists sum to $0$ modulo $3$, so the projection has $7\cdot 3^6=5103$ values. One value is realised by $6!=720$ corner arrangements. For each of them, $\varepsilon=+1$ fixes the sign of the wing permutation, and the sign of the centre permutation always equals that of the corners~\cite{bonzio}. All $24!/2$ wing permutations and all $24!/2$ centre permutations of the required signs occur. Two centre permutations give the same colouring exactly when they differ by a permutation preserving colours, of which $(4!)^6/2=12\cdot24^5$ are even. The value thus contains
+\[ N=\frac{720\,(24!/2)^2}{12\cdot 24^5}=725180956453547116389779930873856000000000 \]
+positions with $\varepsilon=+1$, all of them reachable.
+
+\paragraph{The sequences counted.} Turning layer 3 on axis $a$ induces a permutation $T_a$ of the 5103 values. Let $E_a(m,q)$ be the number of words of cost exactly $m>0$ that end on axis $a$ and project to $q$. Set $P_a(0,q)=1$ if $q$ is the value of the solved cube and $0$ otherwise, $P_a(m,q)=\sum_{b\ne a}E_b(m,q)$ for $m>0$, and $P_a(m,q)=0$ for $m<0$. Removing the last vector gives
+\[ E_a(m,q)=\sum_{u\ne 0} P_a\bigl(m-c(u),\,T_a^{-u_3}q\bigr). \]
+For a particular value $q^\ast$ the sum over the three axes and over all even $m$ from $2$ to $36$ is
+\[ W=695226333184532642251446996985524031488000 . \]
+
+\paragraph{Conclusion.} Since $W<N$ (the ratio is about $0.9587$), some reachable position over $q^\ast$ with $\varepsilon=+1$ is not the result of any word of cost at most 36. The inverse of a solution of length at most 37 would be such a word. This proves Theorem~\ref{main}. The argument does not exhibit the position.
+
+\section{Formalisation}
+
+The library \code{Rubik4x4} has 12 modules and about 6700 lines, and uses only the core library of Lean~4.37.1~\cite{lean}. Table~\ref{modules} gives its structure. Permutations of the 96 places are stored as packed natural numbers, so the kernel can compose them quickly; a kernel-checked lemma ties the 12 layer turns to rotations of sticker coordinates. The counts $E_a(m,\cdot)$ are held as seven natural numbers of 729 slots with 152 bits each, and the recurrence becomes additions, shifts and masks. Finite checks use \code{decide +kernel}, which asks the kernel to evaluate the decision procedure. The compiler-trusting tactic \code{native\_decide} does not occur.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{ll}
+\toprule
+Module & Content\\ \midrule
+\code{CubeModel}, \code{Metrics} & places, turns, rotations, solved states, metrics\\
+\code{StabilizerData}, \code{FiberCard} & wing and centre permutations, cardinality lemmas\\
+\code{LowerBound} & anchoring, normal form, parity, number of positions\\
+\code{PackedNat} & packed vectors, dynamic programme and its counting theorem\\
+\code{CornerQuotient}, \code{Q5103*} & the 5103 values and their transitions\\
+\code{KernelSSQTM38} & value of $W$, the 720 arrangements, final theorem\\ \midrule
+\code{PhysicalCube.Statement} & self-contained statement of Section~\ref{statement}\\
+\code{PhysicalCube.Proof} & transfer of the library theorem to that statement\\
+\code{AxiomAudit} & build-time audit of all project declarations\\
+\bottomrule
+\end{tabular}
+\caption{Structure of the development.}\label{modules}
+\end{table}
+
+The library calls a state solved if it is a rotation of the solved colouring. The self-contained statement instead asks for one colour on each face. That the second condition implies the first for reachable states is proved in \code{PhysicalCube.Proof}: an anchored element preserves the handedness of corner pieces, and three correct adjacent faces then force the other three.
+
+\FloatBarrier
+\section{Verification}
+
+A successful build shows that the theorem follows from the definitions. It does not show that the definitions describe the puzzle. The following checks address both points. Commands, logs and hashes are in the repository.
+
+\begin{itemize}[leftmargin=1.4em]
+\item \emph{Build.} The sources were compiled from scratch without network access, in an empty environment, with the pinned toolchain.
+\item \emph{Axioms.} The audit walks the proof terms of all declarations of the project, not only the final theorem. The axioms found are \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The audit fails, as it should, on test files with \code{sorry}, a new axiom, \code{native\_decide} or an \code{implemented\_by} override.
+\item \emph{Other checkers.} Both final theorems were exported with everything they use, including the relevant part of Lean's core library. The type checkers nanoda and con-leche, which are distributed with the Lean toolchain, accepted the export, as did a replay from an empty environment through Lean's own kernel. After one digit of $W$ was changed in the export, nanoda rejected it.
+\item \emph{The integers.} A Python program with its own geometric model of the puzzle recomputed $W$ and $N$ in exact arithmetic and obtained the same values. In that program $W$ is the least count among the 5103 values.
+\item \emph{The model.} The definitions of the statement were executed. Up to rotation they give $1$, $24$, $450$, $8328$ positions at distances $0$ to $3$, in agreement with a separate Python model. When half turns also cost one, they give $1$, $36$, $999$, $27186$, the values published by Norskog~\cite{norskog}.
+\end{itemize}
+
+The build, the audit and its negative tests, the model counts, the independent integers and the two further type checkers also ran in continuous integration on GitHub Actions; the replay from an empty environment was run once, locally.
+
+These checks were carried out by an AI system other than the one that wrote the library (see the acknowledgements). No human referee has reviewed the work yet.
+
+\section{Scope}
+
+The theorem concerns the largest distance to the solved position in the single-slice quarter-turn metric only. The candidate bounds of the earlier preprint for other metrics are not covered by this paper. A public repository created on 22 December 2026 describes Lean proofs of lower bounds in the single-slice, block and outer-block metrics with half turns~\cite{jamf}. Its description does not mention quarter-turn metrics, and we have not examined its contents.
+
+The code, the logs and the instructions for repeating every check are at \url{https://github.com/0xseanlee/rubik-4x4-formal-proofs}. With the pinned toolchain, \code{lake build} rebuilds the proof and runs the axiom audit; the file \code{REPRODUCIBILITY.md} lists the remaining commands. The original code is licensed under Apache-2.0, and this paper and the documentation under CC BY 4.0.
+
+\section*{Acknowledgements and use of AI}
+
+This project was carried out with extensive use of AI systems, coordinated by the author. The Lean library \code{Rubik4x4}, including its formal proofs, was written by Google's Gemini (project name NEON). Anthropic's Claude Code wrote the self-contained statement, its transfer proof, the audit, the independent programs and the continuous-integration setup, carried out the verification described above, and drafted this paper. OpenAI models assisted in the project and with setting up the repository. The earlier counting argument and programs on which the library builds were also produced with AI assistance. AI systems are not authors. The author is responsible for the content.
+
+\begin{thebibliography}{9}
+\bibitem{hoey} D.~Hoey, \emph{Lower bounds for the 4x4x4 (Long)}, Cube Lovers mailing list, 1 June 1982. \url{https://www.math.rwth-aachen.de/~Martin.Schoenert/Cube-Lovers/Dan_Hoey__Lower_bounds_for_the_4x4x4_%28Long%29.html}
+\bibitem{norskog} B.~Norskog, \emph{Number of 4x4x4 positions for up to 5 moves}, Domain of the Cube Forum, 10 July 2011. \url{http://forum.cubeman.org/?q=node/view/235}
+\bibitem{rokicki} T.~Rokicki, \emph{Lower Bounds for n x n x n Rubik's Cubes (through n=20) in Six Metrics}, Domain of the Cube Forum, 18 July 2011. \url{http://forum.cubeman.org/?q=node/view/236}
+\bibitem{bonzio} S.~Bonzio, A.~Loi and L.~Peruzzi, \emph{The first law of cubology for the Rubik's Revenge}, arXiv:1611.07437, 2016.
+\bibitem{lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 Theorem Prover and Programming Language}, CADE~28, LNCS 12699, 2021, pp.~625--635.
+\bibitem{preprint} C.-H.~Lee, \emph{Candidate Lower Bounds and Conditional Upper Bounds on God's Number of the $4\times4\times4$ Rubik's Cube}, version 1.0.0, 22 December 2026. \url{https://github.com/0xseanlee/rubik-4x4-lower-bounds}
+\bibitem{jamf} \emph{rubik-4x4-gods-number-lower-bounds}, GitHub repository by user jamf999, created 22 December 2026. \url{https://github.com/jamf999/rubik-4x4-gods-number-lower-bounds}
+\end{thebibliography}
+\end{document}
