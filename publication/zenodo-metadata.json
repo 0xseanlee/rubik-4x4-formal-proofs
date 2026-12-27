@@ -3,7 +3,7 @@
     "title": "A Formally Verified Lower Bound of 38 Single-Slice Quarter Turns for the 4×4×4 Rubik's Cube",
     "upload_type": "publication",
     "publication_type": "preprint",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "language": "eng",
     "creators": [
       {
@@ -11,7 +11,7 @@
         "affiliation": "Independent Researcher"
       }
     ],
-    "description": "<p>By Chi-Hsuan Lee (also known as 0xseanlee).</p><p>We prove in Lean 4 that some position of the ordinary six-colour 4×4×4 Rubik's Cube cannot be solved in 37 quarter turns of single layers, where any of the four layers on each axis may turn and a half turn counts as two. The record contains the paper, the complete Lean sources, the self-contained statement, the axiom audit, independent recomputations and the verification logs.</p><p>Licences: the paper and documentation are CC BY 4.0; the original code is Apache-2.0 (see LICENSING.md in the archive).</p><p>The work was carried out with extensive use of AI systems, disclosed in AI_DISCLOSURE.md. It has not been peer reviewed. No claim of historical priority is made.</p>",
+    "description": "<p>By Chi-Hsuan Lee (also known as 0xseanlee).</p><p>We prove in Lean 4 that some position of the ordinary six-colour 4×4×4 Rubik's Cube cannot be solved in 37 quarter turns of single layers, where any of the four layers on each axis may turn and a half turn counts as two. The record contains the paper, the complete Lean sources, the self-contained statement, the axiom audit, independent recomputations and the verification logs.</p><p>Licences: the paper and documentation are CC BY 4.0; the original code is Apache-2.0 (see LICENSING.md in the archive).</p><p>The work was carried out with extensive use of AI systems, disclosed in AI_DISCLOSURE.md. It has not been peer reviewed. No claim of historical priority is made.</p><p>Version 1.0.1 corrects the account of related work, in particular E. Stanwood's computation of the same bound. The theorem and the Lean sources are unchanged from version 1.0.0.</p>",
     "keywords": [
       "Rubik's Cube",
       "God's number",
@@ -30,6 +30,11 @@
         "identifier": "https://github.com/0xseanlee/rubik-4x4-lower-bounds",
         "relation": "continues",
         "resource_type": "software"
+      },
+      {
+        "identifier": "https://github.com/jamf999/rubik-4x4-gods-number-lower-bounds",
+        "relation": "references",
+        "resource_type": "publication"
       }
     ],
     "access_right": "open",

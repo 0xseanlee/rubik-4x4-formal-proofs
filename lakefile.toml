@@ -1,5 +1,5 @@
 name = "rubik4x4formal"
-version = "1.0.0"
+version = "1.0.1"
 # A plain `lake build` compiles the library, the final theorem, the self-contained
 # statement and the axiom audit.  Nothing is fetched: there are no dependencies.
 defaultTargets = ["Rubik4x4", "PhysicalCube", "AxiomAudit"]
