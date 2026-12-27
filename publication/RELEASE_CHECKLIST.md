@@ -10,9 +10,11 @@ in this order.
       that of each AI system truthfully.
 - [ ] Approve the licences in `LICENSING.md` (Apache-2.0 for code, CC BY 4.0 for the paper and
       documentation).
-- [ ] Look at https://github.com/jamf999/rubik-4x4-gods-number-lower-bounds . The paper cites it
-      from its public description only and says that its contents were not examined. If it states
-      an SSQTM bound, revise the paper and `PRIORITY_EVIDENCE.md` first.
+- [x] https://github.com/jamf999/rubik-4x4-gods-number-lower-bounds was examined at commit `b585593`.
+      It states an SSQTM bound (38, computed, not proved in Lean), so the paper, `README.md`,
+      `CITATION.cff`, `zenodo-metadata.json` and `PRIORITY_EVIDENCE.md` now cite it precisely.
+- [ ] Check that the wording about Stanwood's work and his acknowledgment is fair and does not
+      overstate what it shows (paper, section "Scope and related work"; `PRIORITY_EVIDENCE.md`).
 - [ ] If you release after 25 December 2026, change `date-released` in `CITATION.cff`, then run
       `publication/make_sums.sh`.
 

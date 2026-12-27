@@ -34,11 +34,19 @@ With [elan](https://github.com/leanprover/elan) installed, the first command fet
 pinned toolchain. The build has no other dependencies. On four cores it took about three
 minutes and 7 GB of memory; the last command takes about six minutes and 8 GB.
 
-## Scope
+## Scope and related work
 
-Only results that satisfy [VERIFICATION.md](VERIFICATION.md) are admitted here. SSTM ≥ 33 and
-BTM ≥ 30 are candidates and are not proved in this repository. Experiments, conjectures and
-upper-bound work stay in the [original research repository](https://github.com/0xseanlee/rubik-4x4-lower-bounds).
+Only results that satisfy [VERIFICATION.md](VERIFICATION.md) are admitted here. Experiments,
+conjectures and upper-bound work stay in the
+[original research repository](https://github.com/0xseanlee/rubik-4x4-lower-bounds).
+
+SSTM ≥ 33 and BTM ≥ 30 were announced in the research repository on 17 December 2026 and are
+not proved in this repository. Ethan Stanwood's paper and Lean development of 22 December 2026,
+[jamf999/rubik-4x4-gods-number-lower-bounds](https://github.com/jamf999/rubik-4x4-gods-number-lower-bounds)
+(commit `b585593`), prove BTM ≥ 30 and OBTM ≥ 35 with the Lean kernel alone and SSTM ≥ 33 with
+the help of `native_decide`. For SSQTM it computes the bound 38 by the same counting argument
+without proving it in Lean. Dates, quotations and what they do and do not show are in
+[`publication/PRIORITY_EVIDENCE.md`](publication/PRIORITY_EVIDENCE.md).
 
 The work has not been peer reviewed. DOI pending. No claim of historical priority is made.
 
