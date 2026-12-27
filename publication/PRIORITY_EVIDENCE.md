@@ -17,6 +17,10 @@ five rows are commits on `main` of https://github.com/0xseanlee/rubik-4x4-lower-
 | 2026-12-22 14:09:32 | 2026-12-22 14:09:23 | `c905536dfc7abb950cf096394f3cada3d0324533` | citation metadata for the preprint |
 | 2026-12-25 02:24:49 (commit date) | 2026-12-25 02:24:49 | `eb18c2f7d71d9fda61ce4fdb4153e63710993864` | this repository initialised |
 
+Version 1.0.0 of this repository, commit `cc01007d38a25bcd17e5e2ef69a2253b4773f508`, was released on
+GitHub at 2026-12-25 04:45:19 UTC and is archived at https://doi.org/10.5281/zenodo.25620544 . Its
+paper says that the contents of Stanwood's repository had not been examined; version 1.0.1 corrects this.
+
 SHA-256 of `preprint/v1.0.0/paper.pdf`:
 `f3103899679b3e2b85ef715f1fd2b7f2df1d42e6c9209e9d760b4178636c0c25`.
 SHA-256 of the received Lean archive, whose handoff report is dated 24 December 2026:
@@ -30,8 +34,9 @@ SHA-256 of the received Lean archive, whose handoff report is dated 24 December 
 
 The search of 17 December 2026 is described in
 [LITERATURE.md](https://github.com/0xseanlee/rubik-4x4-lower-bounds/blob/main/LITERATURE.md) of
-the research repository. A web search and a GitHub repository search on 25 December 2026 found no
-published proof of 38 or more in this metric and no other Lean proof for it. Searches cannot
+the research repository. A web search and a GitHub repository search on 25 December 2026 found,
+apart from Stanwood's computation described below, no published derivation of 38 or more in this
+metric, and no other Lean proof for it. Searches cannot
 exclude unpublished, unindexed or differently named work.
 
 ## Related work: Stanwood, 22 December 2026
@@ -72,18 +77,18 @@ code availability names commit `c905536` of that repository.
 
 What this does and does not show:
 
-* It is an acknowledgment by another author, written on 22 December 2026, of the sources he knew.
+* It is an acknowledgment by another author, written on 22 December 2026, of the sources known to that author.
   It supports the attribution of the values 30, 33 and 38 to this project's announcements. It is
   not an independent determination of historical priority, and nothing here claims priority.
 * The numbers 33 (SSTM) and 30 (BTM) were public in this project on 17 December, and 38 (SSQTM) on
   20 December, before that repository was created.
-* This project has no Lean proof of SSTM ≥ 33 or BTM ≥ 30 and must not claim the first formal
+* This repository has no Lean proof of SSTM ≥ 33 or BTM ≥ 30, and this project must not claim the first formal
   proof of either. Stanwood's are the earliest complete Lean proofs of these two bounds that we
-  found. His SSTM ≥ 33 uses `native_decide`, so a kernel-only proof of it would still be new (his
-  paper lists it as open).
-* For SSQTM ≥ 38 his paper has an exact computation and no Lean proof. The proof in this
+  found. The SSTM ≥ 33 proof uses `native_decide`; Stanwood's paper lists a kernel-only proof as
+  open.
+* For SSQTM ≥ 38 Stanwood's paper has an exact computation and no Lean proof. The proof in this
   repository is the only proof of that bound checked by a proof assistant that we found.
-* His remark that the Lean files of this project take the number of positions over the corner
+* Stanwood's remark that the Lean files of this project take the number of positions over the corner
   state and the large count of words as hypotheses (lines 187 and 1566) describes the research
   repository as it was on 22 December. The proof in this repository, created on 25 December, has
   no such hypotheses: it proves in Lean the count of positions and the count of words it uses.

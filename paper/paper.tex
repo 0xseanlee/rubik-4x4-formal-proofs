@@ -20,7 +20,7 @@
 \newcommand{\code}[1]{\texttt{#1}}
 \title{A Formally Verified Lower Bound of 38 Single-Slice\\ Quarter Turns for the $4\times4\times4$ Rubik's Cube}
 \author{Chi-Hsuan Lee (also known as 0xseanlee)\\ \small Independent Researcher}
-\date{Version 1.0.0, December 2026}
+\date{Version 1.0.1, December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -35,7 +35,7 @@ Write the layers on each axis as $0,1,2,3$. A move of the \emph{single-slice qua
 There is a reachable position of the $4\times4\times4$ cube that no sequence of at most $37$ single-slice quarter turns solves. Hence $G_{\mathrm{SSQTM}}(4\times4\times4)\ge 38$.
 \end{theorem}
 
-Rokicki's 2011 table of counting bounds gives 37 for this metric~\cite{rokicki}. Hoey proposed in 1982 to count sequences separately for each value of a quotient of the cube group~\cite{hoey}, which is the idea used here. An earlier preprint of this project~\cite{preprint} announced 38 as a candidate, with exact computer counts but without a complete formal proof. The present paper supplies that proof. It makes no claim about the exact value and none about historical priority.
+Rokicki's 2011 table of counting bounds gives 37 for this metric~\cite{rokicki}. Hoey proposed in 1982 to count sequences separately for each value of a quotient of the cube group~\cite{hoey}, which is the idea used here. An earlier preprint of this project~\cite{preprint} announced 38 as a candidate, with exact computer counts but without a complete formal proof. Stanwood~\cite{stanwood} computed the same bound, also without a formal proof; see Section~\ref{related}. The present paper supplies that proof. It makes no claim about the exact value and none about historical priority.
 
 \section{The statement in Lean}\label{statement}
 
@@ -136,13 +136,15 @@ The build, the audit and its negative tests, the model counts, the independent i
 
 These checks were carried out by an AI system other than the one that wrote the library (see the acknowledgements). No human referee has reviewed the work yet.
 
-\section{Scope and related work}
+\section{Scope and related work}\label{related}
 
 The theorem concerns the largest distance to the solved position in the single-slice quarter-turn metric only. The candidate bounds of the earlier preprint for other metrics are not covered by this paper.
 
-Stanwood~\cite{stanwood} proves in Lean~4, with the Mathlib library, the lower bounds 30 for the block-turn metric and 35 for the outer-block-turn metric with the kernel alone, and 33 for the single-slice metric with half turns with the help of the compiler (\code{native\_decide}). For the single-slice quarter-turn metric his paper obtains 38 by counting over one corner state together with the parity argument; it states that this result is computed and not proved in Lean. His minimum count of words, 516558309204839324658795491559030915072, equals the one in the earlier preprint of this project. His paper states that the values 30, 33 and 38 were first announced by the present author. We know of no other proof of the bound 38 that is checked by a proof assistant. His remark that the earlier Lean files of this project take the number of positions and the count of words as hypotheses concerns the research repository as of 22 December 2026; in the present proof both integers are proved in Lean.
+Stanwood~\cite{stanwood} proves in Lean~4, with the Mathlib library, the lower bounds 30 for the block-turn metric and 35 for the outer-block-turn metric with the kernel alone, and 33 for the single-slice metric with half turns with the help of the compiler (\code{native\_decide}). For the single-slice quarter-turn metric Stanwood's paper obtains 38 by counting over one corner state together with the parity argument; it states that this result is computed and not proved in Lean. The minimum count of words given there, 516558309204839324658795491559030915072, equals the one in the earlier preprint of this project~\cite{preprint}; it differs from $W$ because it belongs to a single corner state and not to a class of 720. It also states that the values 30, 33 and 38 were first announced by the present author. We know of no other proof of the bound 38 that is checked by a proof assistant. Stanwood's remark that the earlier Lean files of this project take the number of positions and the count of words as hypotheses concerns the research repository as of 22 December 2026; in the present proof both integers are proved in Lean.
 
 The code, the logs and the instructions for repeating every check are at \url{https://github.com/0xseanlee/rubik-4x4-formal-proofs}. With the pinned toolchain, \code{lake build} rebuilds the proof and runs the axiom audit; the file \code{REPRODUCIBILITY.md} lists the remaining commands. The original code is licensed under Apache-2.0, and this paper and the documentation under CC BY 4.0.
+
+\paragraph{Changes since version 1.0.0.} Version 1.0.0, archived at \url{https://doi.org/10.5281/zenodo.25620544}, cited Stanwood's work from its public description only and did not mention its bound for this metric. This version corrects that. The theorem, the proof and the Lean sources are unchanged.
 
 \section*{Acknowledgements and use of AI}
 

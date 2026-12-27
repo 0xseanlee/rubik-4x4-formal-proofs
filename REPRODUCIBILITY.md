@@ -6,7 +6,7 @@ Needs Linux, about 9 GB of free memory, Python 3 with numpy, and
 ```sh
 git clone https://github.com/0xseanlee/rubik-4x4-formal-proofs
 cd rubik-4x4-formal-proofs
-git checkout v1.0.0                 # once released
+git checkout v1.0.1
 
 sha256sum -c SHA256SUMS                                  # every file
 sha256sum -c verification/original-sources.sha256        # library = archive received
@@ -37,5 +37,5 @@ The PDF's metadata records the build time, so a rebuilt file has a different has
 ## Release archive
 
 ```sh
-publication/make_bundle.sh v1.0.0      # writes dist/
+publication/make_bundle.sh v1.0.1      # writes dist/
 ```

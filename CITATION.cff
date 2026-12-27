@@ -7,8 +7,12 @@ authors:
     given-names: Chi-Hsuan
     alias: 0xseanlee
     affiliation: Independent Researcher
-version: 1.0.0
-date-released: "2026-12-25"
+version: 1.0.1
+date-released: "2026-12-27"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25620544
+    description: "Version 1.0.0 on Zenodo"
 # Apache-2.0 covers the code; the paper and documentation are CC BY 4.0 (see LICENSING.md).
 license: Apache-2.0
 repository-code: "https://github.com/0xseanlee/rubik-4x4-formal-proofs"

@@ -44,11 +44,14 @@ SSTM ≥ 33 and BTM ≥ 30 were announced in the research repository on 17 Decem
 not proved in this repository. Ethan Stanwood's paper and Lean development of 22 December 2026,
 [jamf999/rubik-4x4-gods-number-lower-bounds](https://github.com/jamf999/rubik-4x4-gods-number-lower-bounds)
 (commit `b585593`), prove BTM ≥ 30 and OBTM ≥ 35 with the Lean kernel alone and SSTM ≥ 33 with
-the help of `native_decide`. For SSQTM it computes the bound 38 by the same counting argument
-without proving it in Lean. Dates, quotations and what they do and do not show are in
+the help of `native_decide`. For SSQTM it computes the bound 38 by the counting argument of this
+project's earlier preprint, without proving it in Lean. Dates, quotations and what they do and do not show are in
 [`publication/PRIORITY_EVIDENCE.md`](publication/PRIORITY_EVIDENCE.md).
 
-The work has not been peer reviewed. DOI pending. No claim of historical priority is made.
+The work has not been peer reviewed. No claim of historical priority is made.
+
+Version 1.0.0 is archived on Zenodo: https://doi.org/10.5281/zenodo.25620544 . Version 1.0.1
+corrects the account of related work; the theorem and the Lean sources are the same.
 
 ## Licence and citation
 

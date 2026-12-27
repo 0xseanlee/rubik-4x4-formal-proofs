@@ -2,7 +2,7 @@
 
 Research uses AI assistance including Gemini NEON, Claude Code and OpenAI models. Record actual contributions and verification provenance for each release. AI systems are not listed as paper authors. Repository initialization was assisted by ChatGPT. Do not misrepresent AI-generated work as personally performed by the human author.
 
-## SSQTM ≥ 38, release 1.0.0
+## SSQTM ≥ 38, releases 1.0.0 and 1.0.1
 
 | Part | Produced by |
 |---|---|
@@ -13,7 +13,7 @@ Research uses AI assistance including Gemini NEON, Claude Code and OpenAI models
 | Verification recorded in `verification/REPORT.md` | Claude Code (Anthropic) |
 | Drafts of `paper/`, `publication/`, `README.md` and this section | Claude Code (Anthropic) |
 | Release preparation: licence files, reproduction instructions, CI record, release notes, final edits | Claude Code (Anthropic), a second session |
-| Examination and citation of Stanwood's related work (paper, `README.md`, `CITATION.cff`, Zenodo metadata, `PRIORITY_EVIDENCE.md`, announcement draft) | Claude Code (Anthropic) |
+| Examination and citation of Stanwood's related work (paper, `README.md`, `CITATION.cff`, Zenodo metadata, `PRIORITY_EVIDENCE.md`, announcement draft); corrections for release 1.0.1 | Claude Code (Anthropic) |
 | Initial README, VERIFICATION and AI_DISCLOSURE files | assisted by ChatGPT (OpenAI) |
 
 The verification is independent of the proof's production in this sense: a different AI
